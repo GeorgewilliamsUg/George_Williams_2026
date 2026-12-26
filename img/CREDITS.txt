@@ -1,0 +1,135 @@
+PHOTO CREDITS
+
+All from Wikimedia Commons. Changes made: background removed, trimmed, resized.
+"Public domain" and "CC0" need no credit. "CC BY" must be credited on the site.
+"CC BY-SA" must be credited, and the edited photo stays under the same license.
+
+bakeries-1.webp
+  chocolate doughnut: "Dunkin-Donuts-Chocolate-Sprinkled.jpg" by Evan-Amos
+  License: Public domain
+  https://commons.wikimedia.org/wiki/File:Dunkin-Donuts-Chocolate-Sprinkled.jpg
+
+bakeries-2.webp
+  pink doughnut: "Fat-Doughnut-Brooklyn-Strawberry-Frosted.jpg" by Evan-Amos
+  License: Public domain
+  https://commons.wikimedia.org/wiki/File:Fat-Doughnut-Brooklyn-Strawberry-Frosted.jpg
+
+bakeries-3.webp
+  glazed doughnut: "Glazed-Donut.jpg" by Evan-Amos
+  License: Public domain
+  https://commons.wikimedia.org/wiki/File:Glazed-Donut.jpg
+
+builders-1.webp
+  brick: "Brick.jpg" by Andrewlister
+  License: Public domain
+  https://commons.wikimedia.org/wiki/File:Brick.jpg
+
+builders-2.webp
+  trowel: "Masons trowel.jpg" by Mike Lupinacci
+  License: CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Masons_trowel.jpg
+
+builders-3.webp
+  spirit level: "Tool-level.jpg" by Evan-Amos
+  License: Public domain
+  https://commons.wikimedia.org/wiki/File:Tool-level.jpg
+
+event-decorators-1.webp
+  white rose: "White Rose (5469345311).jpg" by Scott Wylie from UK
+  License: CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:White_Rose_(5469345311).jpg
+
+event-decorators-2.webp
+  camellia: "Camelia white and pink.JPG" by Fugitive colour
+  License: CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Camelia_white_and_pink.JPG
+
+event-decorators-3.webp
+  pink gerbera: "Pink Gerbera (5888414978).jpg" by Scott Wylie from UK
+  License: CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Pink_Gerbera_(5888414978).jpg
+
+restaurants-1.webp
+  cast-iron pan: "Cast-Iron-Pan.jpg" by Evan-Amos
+  License: Public domain
+  https://commons.wikimedia.org/wiki/File:Cast-Iron-Pan.jpg
+
+restaurants-2.webp
+  tomatoes: "Tomato je.jpg" by Softeis
+  License: CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Tomato_je.jpg
+
+medical-charities-1.webp
+  stethoscope: "Stethoscope-2.png" by this version: Sonarpulse. origenal:Huji
+  License: Public domain
+  https://commons.wikimedia.org/wiki/File:Stethoscope-2.png
+
+medical-charities-2.webp
+  blood pressure cuff: "Sphygmomanometer.jpg" by unknown
+  License: Public domain
+  https://commons.wikimedia.org/wiki/File:Sphygmomanometer.jpg
+
+medical-charities-3.webp
+  syringe: "Syringe.jpg" by Photograph by Erich Schulz, Brisbane
+  License: Public domain
+  https://commons.wikimedia.org/wiki/File:Syringe.jpg
+
+garages-1.webp
+  spanner: "Wrench Flare Nut Wrench Tool Edited 2020 (49913187143).jpg" by Tool Dude8mm
+  License: CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Wrench_Flare_Nut_Wrench_Tool_Edited_2020_(49913187143).jpg
+
+garages-2.webp
+  spark plug: "Sparkplug.jpg" by User Sonett72 on en.wikipedia
+  License: Copyrighted free use
+  https://commons.wikimedia.org/wiki/File:Sparkplug.jpg
+
+garages-3.webp
+  adjustable wrench: "Beryllium Copper Adjustable Wrench.jpg" by Guy Immega
+  License: Public domain
+  https://commons.wikimedia.org/wiki/File:Beryllium_Copper_Adjustable_Wrench.jpg
+
+schools-1.webp
+  apple: "Red Apple.jpg" by Abhijit Tembhekar from Mumbai, India
+  License: CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Red_Apple.jpg
+
+schools-2.webp
+  pencil sharpener: "Red pencil sharpener.jpg" by Kaldari
+  License: Public domain
+  https://commons.wikimedia.org/wiki/File:Red_pencil_sharpener.jpg
+
+schools-3.webp
+  scissors: "Small pair of blue scissors.jpg" by ZooFari
+  License: CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Small_pair_of_blue_scissors.jpg
+
+writers-1.webp
+  closed red notebook: "Moleskine - 01.jpg" by Zedlik
+  License: CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Moleskine_-_01.jpg
+
+writers-2.webp
+  fountain pen (cap and brand name removed): "Inoxcrom ID in Black.jpg" by Enrique Íñiguez Rodríguez (Qoan)
+  License: CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Inoxcrom_ID_in_Black.jpg
+
+writers-3.webp
+  open notebook (strap, ribbon and page numbers removed; red cover edge added): "Moleskine ruled notebook, inside view.jpg" by Sembazuru
+  License: CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Moleskine_ruled_notebook,_inside_view.jpg
+
+other-1.webp
+  antique till: "Antique cash register.png" by Unknown authorUnknown author
+  License: Public domain
+  https://commons.wikimedia.org/wiki/File:Antique_cash_register.png
+
+other-2.webp
+  hairdressing scissors: "Hair Cutting Scissors.jpg" by Stilfehler
+  License: CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Hair_Cutting_Scissors.jpg
+
+other-3.webp
+  garden trowel: "Steel trowel.jpg" by Qurren
+  License: CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Steel_trowel.jpg

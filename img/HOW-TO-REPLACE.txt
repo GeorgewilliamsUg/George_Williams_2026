@@ -1,0 +1,40 @@
+REPLACING A PHOTO
+
+1. Cut the background out of your photo so it is transparent.
+2. Trim the empty space around the object. About 700 pixels on the longest side is plenty.
+3. Save it as a WebP file with the same name as the one below, and put it in this folder.
+
+That's all. Refresh the page and the new photo falls.
+
+Number 1 is the most important: it falls first, and it lands on GEORGE STUDIO at the end of the page.
+If you only have a PNG, that works too: put it here, then change the file name in the
+PHOTOS list near the top of js/main.js.
+After swapping a photo, delete its entry in CREDITS.txt and in credits.html.
+
+FILES
+bakeries-1.webp             chocolate doughnut
+bakeries-2.webp             pink doughnut
+bakeries-3.webp             glazed doughnut
+builders-1.webp             brick
+builders-2.webp             trowel
+builders-3.webp             spirit level
+event-decorators-1.webp     white rose
+event-decorators-2.webp     camellia
+event-decorators-3.webp     pink gerbera
+restaurants-1.webp          cast-iron pan
+restaurants-2.webp          tomatoes
+medical-charities-1.webp    stethoscope
+medical-charities-2.webp    blood pressure cuff
+medical-charities-3.webp    syringe
+garages-1.webp              spanner
+garages-2.webp              spark plug
+garages-3.webp              adjustable wrench
+schools-1.webp              apple
+schools-2.webp              pencil sharpener
+schools-3.webp              scissors
+writers-1.webp              closed notebook 
+writers-2.webp              pen 
+writers-3.webp              open notebook seen from above (1000 x 770, fold in the middle)
+other-1.webp                antique till
+other-2.webp                hairdressing scissors
+other-3.webp                garden trowel
