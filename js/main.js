@@ -51,11 +51,11 @@ function layout(){
   R.forEach((r,n)=>{const g=r.it.length-1,ex=g&&n<R.length-1?Math.min((W-r.x)/g,q0(r)?0:lo*.14):0;r.it.forEach((q,k)=>put(q.o.e,q.x+ex*k,n*step,lo))});
   say.className='';say.style.cssText=`left:0;top:${H-40}px;width:${W}px;height:36px`;return null}
  const b=B[sel],f0=small?34:Math.min(56,H*.075);put(P[0].e,0,0,f0);put(P[1].e,P[0].w*f0/100+f0*.2,0,f0);
- const rest=A.filter(o=>o.b!==b),of=small?28:Math.max(34,Math.min(44,W*.031)),ol=small?42:of*1.2,R=flow(rest,of,W,small?.55:.7),oh=R.length*ol;
+ const rest=A.filter(o=>o.b!==b),of=small?28:Math.max(34,Math.min(44,W*.031)),ol=small?42:of*1.2,R=flow(rest,of,W,small?.55:.7),oh=small?52:R.length*ol;
  const bw=b.btn.offsetWidth/100,wf=small?Math.min(H*.19,W/bw):Math.min(H*.31,W*.62/bw),bh=Math.max(wf*1.14,b.other&&!small?208:0),sh=small?(b.other?158:b.l?128:92):0;
  const top=f0*1.25,ph=H-top-bh-sh-oh-(small?22:26),by=top+ph;
  put(b.el,0,by+(bh-wf*1.14)/2+wf*.006,wf);band.style.top=by+'px';band.style.height=bh+'px';
- R.forEach((r,n)=>{const g=r.it.length-1,ex=!small&&g&&n<R.length-1?(W-r.x)/g:0;r.it.forEach((q,k)=>put(q.o.e,q.x+ex*k,by+bh+sh+14+n*ol,of))});
+ if(!small)R.forEach((r,n)=>{const g=r.it.length-1,ex=g&&n<R.length-1?(W-r.x)/g:0;r.it.forEach((q,k)=>put(q.o.e,q.x+ex*k,by+bh+sh+14+n*ol,of))});
  if(small){say.className='';say.style.cssText=`left:0;top:${by+bh+8}px;width:${W}px;height:${sh}px;gap:6px`}
  else{const l=bw*wf+W*.05;say.className='lit';say.style.cssText=`left:${l}px;top:${by}px;width:${W-l}px;height:${bh}px`}
  return{by,bh,ph,top}}
@@ -66,11 +66,17 @@ function place(p){if(!shelf||!p)return;shelf.style.top=p.top+'px';shelf.style.he
 function speak(b){say.innerHTML='';const p=document.createElement('p');p.textContent=b?b.t:'Pick your business.';say.append(p);if(!b)return;
  if(b.l){const q=document.createElement('p'),a=document.createElement('a');q.className='proof';q.append('See the one I built: ');a.href=b.l[1];a.target='_blank';a.rel='noopener';a.textContent=b.l[0];q.append(a);say.append(q)}
  if(b.other){const l=document.createElement('label'),n=document.createElement('input');l.append('What do you run?',n);n.maxLength=24;n.autocomplete='off';n.oninput=()=>{b.txt.textContent=n.value.trim()||b.w;place(layout());carry(b)};say.append(l);if(matchMedia('(hover:hover)').matches)n.focus({preventScroll:true})}}
+// Phones: once a business is picked, the others sit in one row to swipe through.
+const strip=document.createElement('div');strip.id='strip';strip.setAttribute('role','group');strip.setAttribute('aria-label','Businesses');stage.append(strip);
+['all',...B.map(b=>b.w)].forEach((w,n)=>{const k=document.createElement('button');k.type='button';k.textContent=w;k.onclick=()=>{if(n-1!==sel)pick(n?n-1:sel)};strip.append(k)});
+function mark(was){[...strip.children].forEach((k,n)=>n&&k.setAttribute('aria-pressed',n-1===sel));
+ if(sel<0){if(strip.contains(document.activeElement)&&was>=0)B[was].btn.focus({preventScroll:true});return}
+ const k=strip.children[sel+1];strip.scrollTo({left:k.offsetLeft-(strip.clientWidth-k.offsetWidth)/2,behavior:calm()?'auto':'smooth'})}
 async function pick(i){
  const me=++run,old=shelf;shelf=null;
  B.forEach(b=>{b.el.classList.remove('sel','hit');b.btn.setAttribute('aria-pressed','false')});B[8].txt.textContent=B[8].w;band.classList.remove('hit');say.style.visibility='hidden';
  if(old)old.remove();dry();
- sel=sel===i?-1:i;stage.classList.toggle('on',sel>=0);
+ const was=sel;sel=sel===i?-1:i;stage.classList.toggle('on',sel>=0);mark(was);
  if(sel<0){speak(null);say.style.visibility='';layout();say.style.visibility='';carry(null);greet(700);return}
  const b=B[sel];b.el.classList.add('sel');b.btn.setAttribute('aria-pressed','true');speak(b);let p=layout();say.style.visibility='hidden';
  await Promise.race([load(b),new Promise(r=>setTimeout(r,8000))]);if(me!==run)return;p=layout();say.style.visibility='hidden';
@@ -128,5 +134,9 @@ new IntersectionObserver(e=>{seen=e[0].isIntersecting;rain.style.opacity=seen?0:
 function all(){const v=say.style.visibility;place(layout());say.style.visibility=v;sizeBig()}
 // The company names roll in a loop: a second copy follows the first so there is never a gap.
 {const n=$('#names'),c=n.firstElementChild.cloneNode(true);c.setAttribute('aria-hidden','true');n.append(c);n.classList.add('roll')}
+// Phones: the bottom bar shows which part of the page is on screen.
+{const tab={hero:0,could:0,goes:1,with:1,ask:2},t=[...document.querySelectorAll('.tabs a:not(.chat)')],
+ io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)t.forEach((a,n)=>n===tab[x.target.id]?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-45% 0px -54% 0px'});
+ document.querySelectorAll('main,section,footer').forEach(e=>io.observe(e))}
 speak(null);carry(null);all();
 addEventListener('load',async()=>{if(sel<0)greet(900);for(const b of B)for(const i of b.i)await get(i)});document.fonts.ready.then(all);document.fonts.load('100px "League Gothic"').then(all);addEventListener('resize',all);

@@ -119,3 +119,64 @@ footer .contact a{display:inline-flex;align-items:center;gap:12px;white-space:no
 }
 @media(max-width:520px){footer{grid-template-columns:minmax(0,1fr)}.legal span{flex-basis:100%}}
 @media(max-width:860px){#with ul{justify-content:flex-start;gap:8px 22px}}
+
+/* Phones and small tablets: laid out like an app, with a bar at the bottom */
+.tabs,#strip{display:none}
+@media(max-width:860px){
+  body{--bar:calc(60px + env(safe-area-inset-bottom));--x:max(20px,env(safe-area-inset-left),env(safe-area-inset-right))}
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.25fr);height:var(--bar);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--light);border-top:1px solid #B9C1BE}
+  .tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#4C5755;font-family:"League Gothic",Impact,sans-serif;font-size:1.125rem;line-height:1;letter-spacing:.015em;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+  .tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tabs [aria-current]{color:var(--ink);box-shadow:inset 0 3px var(--P)}
+  .tabs .chat{background:var(--P);color:var(--light);transition:background .4s}
+  .tabs .chat svg{fill:currentColor;stroke:none}
+  .tabs a:focus-visible{outline-offset:-5px}
+
+  header{height:60px}.name{font-size:1.5rem}.name img{height:36px}
+  .top [data-wa]{display:none}
+  #hero{height:calc(100svh - var(--bar));min-height:520px;padding-bottom:4px}
+  #brand{font-size:1rem;padding:2px 0 14px}
+
+  .on #words li:not(.sel){visibility:hidden}
+  .on #strip{display:flex}
+  #strip{position:absolute;z-index:5;left:calc(var(--x)*-1);right:calc(var(--x)*-1);bottom:0;height:52px;padding:0 calc(var(--x) - 10px);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+  #strip::-webkit-scrollbar{display:none}
+  #strip button{flex:none;border:0;background:none;padding:0 10px;font-family:"League Gothic",Impact,sans-serif;font-size:1.5rem;line-height:1;white-space:nowrap;color:#4C5755;cursor:pointer}
+  #strip [aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-color:var(--P)}
+  #strip button:focus-visible{outline-offset:-4px}
+
+  section{padding:48px var(--x)}
+  h2,#ask h2,#talk h2{font-size:clamp(2.75rem,12vw,4.5rem)}
+  #could{gap:22px}#could ul{gap:12px;font-size:1.1875rem}
+  #goes{padding-bottom:36px}
+  #goes h2,#with h2{font-size:2rem}
+  #goes ol{margin-top:18px;grid-template-columns:minmax(0,1fr);gap:0}
+  #goes li{display:grid;grid-template-columns:7.25rem minmax(0,1fr);align-items:center;gap:16px;padding:12px 0;border-top:1px solid #B9C1BE}
+  #goes b{font-size:2.375rem;margin:0}
+  #goes p{font-size:1.0625rem;line-height:1.35;max-width:32em}
+  #with{padding-bottom:44px}#with ul{margin-top:12px}
+  #ask{gap:18px}#ask summary{padding:15px 0;font-size:1.125rem}#ask details{border-top-width:1px}#ask details:last-child{border-bottom-width:1px}
+  #ask details p{padding:0 34px 18px 0;font-size:1.0625rem}
+  #talk{padding-bottom:28px}.ask{padding-bottom:20px}.ask p{margin-top:12px;font-size:1.1875rem}
+  .big{gap:12px;margin-top:22px;max-width:480px}
+  .big a{flex:1;display:flex;justify-content:center;align-items:center;gap:10px;width:auto;height:56px;border-radius:28px;text-decoration:none;font-weight:600}
+  .big a::after{content:attr(title)}.big svg{width:26px;height:26px}
+  #drop{height:min(42vw,260px)}
+
+  footer{gap:26px 24px;padding:32px var(--x) calc(var(--bar) + 14px);font-size:1.0625rem}
+  footer h3{font-size:1.625rem;margin-bottom:4px}
+  .line{font-size:1.25rem;max-width:none}.also{margin-top:6px}
+  .also a,.legal a{display:inline-block;padding:11px 0}
+  footer li a{padding:11px 0}
+  #say input:focus-visible{outline:0;border-bottom:4px solid var(--P)}
+  #say a{position:relative}#say a::after{content:"";position:absolute;inset:-10px 0}
+  .legal{align-items:center;gap:0 22px;padding-top:6px;font-size:1rem}
+  .plain{padding-top:20px;padding-bottom:48px}
+}
+@media(max-width:520px){
+  footer nav:not(.tabs) ul{display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;justify-content:start;column-gap:28px}
+  footer nav a{font-size:1rem}
+  .contact ul{display:flex;flex-wrap:wrap;column-gap:28px}
+  .legal{padding-top:16px}
+}
+@media(max-width:860px) and (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
