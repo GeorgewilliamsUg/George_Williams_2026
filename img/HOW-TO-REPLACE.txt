@@ -35,6 +35,7 @@ schools-3.webp              scissors
 writers-1.webp              closed notebook 
 writers-2.webp              pen 
 writers-3.webp              open notebook seen from above (1000 x 770, fold in the middle)
+website.webp                website window at the end of the home page (drawn for this site, no credit needed)
 other-1.webp                antique till
 other-2.webp                hairdressing scissors
 other-3.webp                garden trowel

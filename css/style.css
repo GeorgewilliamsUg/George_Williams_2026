@@ -3,21 +3,19 @@ body{--x:clamp(20px,3.4vw,56px);--ink:#12181B;--steel:#DDE1DF;--light:#EDF0EE;--
 button,input,a{font:inherit;color:inherit}
 .g,.lead,h1,h2,#words button,#goes b,.name{font-family:"League Gothic",Impact,sans-serif;font-weight:400;line-height:1}
 #hero{position:relative;overflow:hidden;padding:0 var(--x);display:flex;flex-direction:column;height:calc(100svh - 44px);min-height:720px}
-#brand{position:relative;z-index:3;padding-bottom:clamp(14px,2.4svh,26px)}
-#brand h1{font-size:clamp(4.6rem,min(10vw,17svh),10rem);line-height:1.02}
-#brand p{text-wrap:balance;font-size:clamp(1.15rem,1.7vw,1.6rem);line-height:1.3;margin-top:.3em}
+#brand{position:relative;z-index:3;font-family:inherit;font-size:clamp(1.15rem,1.7vw,1.6rem);line-height:1.3;text-wrap:balance;padding:clamp(10px,2.6svh,28px) 0 clamp(16px,3svh,32px)}
 header{display:flex;justify-content:space-between;align-items:center;height:84px;position:relative;z-index:5}
-.name,.chat{white-space:nowrap}
-.name{text-decoration:none;font-size:2.3rem;text-transform:uppercase;letter-spacing:.01em}
-/* WhatsApp: the button is a chat message */
-.chat,#go{position:relative;border:0;cursor:pointer;border-radius:18px 18px 0 18px}
-.chat::after,#go::after{content:"";position:absolute;right:-10px;bottom:0;width:20px;height:18px;background:inherit;clip-path:path("M0 0H10C10 9 13 15 20 18H0Z")}
-.chat{display:flex;align-items:center;gap:10px;margin-right:10px;background:#075E54;color:#F4F7F5;font-weight:600;min-height:48px;padding:0 18px 0 14px}
-.chat:hover,#go:hover .send{background:#054A42}
-.chat:active,#go:active{transform:translateY(2px)}
-.wa{flex:none;width:1.4em;height:1.4em;fill:currentColor}
-.ticks{flex:none;width:26px;height:16px;fill:none;stroke:#7D8886;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
-#go:hover .ticks,#go:focus-visible .ticks,#go.read .ticks{stroke:#1487C9}
+.name{white-space:nowrap}
+.name{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:2.3rem;text-transform:uppercase;letter-spacing:.01em}.name img{display:block;height:56px;width:auto}
+/* WhatsApp and email, as icons only */
+.reach{display:flex}
+.reach a{display:grid;place-items:center;border-radius:50%;transition:background .2s,color .2s}
+.reach svg{display:block;fill:currentColor}
+.reach a:active{transform:translateY(2px)}
+.top{gap:6px;margin-right:-10px}.top a{width:48px;height:48px}.top svg{width:28px;height:28px}
+.top a:hover{background:var(--ink);color:var(--light)}
+.big{gap:16px;margin-top:clamp(28px,3vw,44px)}.big a{width:84px;height:84px;background:var(--light);color:var(--ink)}.big svg{width:42px;height:42px}
+.big a:hover{background:#fff}
 #stage{position:relative;flex:1}
 #stage .lead,#words li{position:absolute;left:0;top:0;transform-origin:0 0;white-space:nowrap;font-size:100px;transition:transform .42s cubic-bezier(.3,0,.12,1)}
 #words{list-style:none}
@@ -46,6 +44,20 @@ h2{font-size:clamp(3.2rem,8vw,8rem);line-height:.94;text-wrap:balance}
 #goes h2{font-size:clamp(2rem,2.6vw,2.6rem)}
 #goes b{display:block;font-size:clamp(3.6rem,8vw,8.2rem);line-height:.95;margin-bottom:.16em;white-space:nowrap}
 #goes p{font-size:clamp(1.15rem,1.35vw,1.3rem);line-height:1.4;max-width:17em}
+/* Company names: one quiet row that rolls past. Hold the pointer on it to pause. Swap each name for a logo later. */
+#with{padding-top:0}
+#with h2{font-size:clamp(2rem,2.6vw,2.6rem)}
+#with ul{list-style:none;margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;color:#8E9895;font-family:"League Gothic",Impact,sans-serif;font-size:clamp(1.35rem,1.75vw,1.9rem);line-height:1.2}
+#names{-webkit-user-select:none;user-select:none;cursor:default}
+#with li{white-space:nowrap}
+#names ul+ul{display:none}
+@media(prefers-reduced-motion:no-preference){
+  #names.roll{display:flex;width:auto;margin:0 calc(var(--x)*-1);overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+  #names.roll ul{display:flex;flex:none;flex-wrap:nowrap;justify-content:space-around;min-width:100%;gap:0;animation:roll 42s linear infinite}
+  #names.roll li{padding:0 clamp(20px,2.4vw,40px)}
+  #names.roll:hover ul{animation-play-state:paused}
+}
+@keyframes roll{to{transform:translateX(-100%)}}
 #ask{padding-top:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,6vw,100px)}
 #ask h2{font-size:clamp(3.2rem,6vw,6rem)}
 #ask details{border-top:2px solid}#ask details:last-child{border-bottom:2px solid}
@@ -54,24 +66,20 @@ h2{font-size:clamp(3.2rem,8vw,8rem);line-height:.94;text-wrap:balance}
 #ask i{flex:none;width:18px;height:18px;margin-top:.2em;background:linear-gradient(currentColor,currentColor) center/18px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 18px no-repeat}
 #ask [open] i{background:linear-gradient(currentColor,currentColor) center/18px 2px no-repeat}
 #ask details p{padding:0 48px 24px 0;max-width:36em}
-#talk{background:var(--P);color:var(--light);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:end;padding-bottom:clamp(40px,4vw,64px)}
-#talk h2{font-size:clamp(3.2rem,6.6vw,6.8rem)}
-#go{display:block;text-decoration:none;width:min(100%,33rem);margin:32px 0 0;padding:24px 24px 20px;background:#F4F7F5;color:var(--ink);text-align:left;border-radius:26px 26px 0 26px}
-#msg{display:block;font-size:clamp(1.3rem,1.9vw,1.75rem);line-height:1.3}
-#go .row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:22px}
-#go .send{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 22px 0 18px;border-radius:14px;background:#075E54;color:#F4F7F5;font-weight:600;font-size:1.2rem}
-#talk small{display:block;margin-top:16px;font-size:1.0625rem;max-width:28em}
-#end{position:relative}
-#drop{aspect-ratio:3/2;width:78%;margin:0 auto}
+#talk{background:var(--P);color:var(--light);overflow:hidden;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(32px,5vw,80px);align-items:end;padding-bottom:clamp(32px,3.4vw,56px)}
+#talk h2{font-size:clamp(3.2rem,7vw,7.2rem)}
+.ask{padding-bottom:clamp(56px,6vw,96px)}
+.ask p{margin-top:clamp(18px,2vw,28px);font-size:clamp(1.25rem,1.75vw,1.7rem);line-height:1.3}
+#drop{height:clamp(220px,27vw,400px)}
 #drop img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block}
-#big{display:block;width:max-content;font-size:100px;line-height:.8;padding-top:0;text-transform:uppercase}
+#end{grid-column:1/-1}
+#big{display:block;width:max-content;font-size:100px;line-height:.8;white-space:nowrap;text-transform:uppercase}
 @media(max-width:860px){
-  header{height:72px}.name{font-size:1.6rem}.chat{padding:0 14px 0 12px;gap:8px;font-size:1rem;border-radius:16px 16px 0 16px}
-  #go{width:calc(100% - 10px);padding:20px 18px 18px}#go .send{padding:0 18px 0 14px;font-size:1.125rem}
+  header{height:72px}.name{font-size:1.6rem;gap:9px}.name img{height:42px}
   #hero{height:calc(100svh - 36px);min-height:740px}
   #could,#ask,#talk{grid-template-columns:minmax(0,1fr)}
   #goes ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}
-  #drop{margin-top:16px}
+  .ask{padding-bottom:36px}#drop{height:min(52vw,300px)}
 }
 @media(prefers-reduced-motion:reduce){#stage .lead,#stage .lead span,#words li{transition:none}}
 #rain{transition:opacity .35s;position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none}
@@ -85,8 +93,17 @@ h2{font-size:clamp(3.2rem,8vw,8rem);line-height:.94;text-wrap:balance}
 section>*{position:relative;z-index:2}
 
 /* Footer and the plain pages (photo credits, page not found) */
-footer{position:relative;z-index:2;background:var(--ink);color:var(--light);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding:26px var(--x);font-size:1.0625rem}
-footer a{text-underline-offset:4px}
+footer{position:relative;z-index:2;background:var(--ink);color:var(--light);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,3fr) minmax(max-content,3fr);gap:clamp(40px,5vw,72px) clamp(32px,5vw,80px);padding:clamp(48px,5.5vw,88px) var(--x) 28px;border-top:1px solid #3A4346;font-size:1.125rem}
+footer h3{font-family:"League Gothic",Impact,sans-serif;font-weight:400;font-size:2rem;line-height:1;margin-bottom:14px}
+footer ul{list-style:none}
+footer li a{display:inline-block;padding:6px 0;text-decoration:none}
+footer a{text-underline-offset:4px}footer li a:hover{text-decoration:underline}
+.line{font-size:clamp(1.4rem,2.1vw,2rem);line-height:1.3;max-width:17em;text-wrap:balance}
+.legal span{margin-right:auto}
+.sign .name{margin-bottom:22px}
+.also{margin-top:18px}.also a{font-weight:600}
+footer .contact a{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}.contact svg{flex:none;width:22px;height:22px;fill:currentColor}
+.legal{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 32px;padding-top:22px;border-top:1px solid #3A4346;color:#B4BDBA;font-size:1.0625rem}
 .plain{padding:clamp(28px,5vw,72px) var(--x) clamp(72px,8.5vw,136px);min-height:calc(100svh - 160px)}
 .plain h1{font-size:clamp(4rem,10vw,10rem);line-height:.94;text-wrap:balance}
 .plain p{max-width:36em;margin-top:1.2em}.plain a{font-weight:600;text-underline-offset:4px}
@@ -94,4 +111,11 @@ footer a{text-underline-offset:4px}
 .credits{list-style:none;margin-top:clamp(32px,4vw,56px);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:36px clamp(20px,2.6vw,44px)}
 .credits img{display:block;height:120px;max-width:100%;object-fit:contain;object-position:0 100%;margin-bottom:14px}
 .credits p{margin:0;overflow-wrap:anywhere}
-@media(max-width:369px){.chat span{display:none}}
+@media(max-width:369px){.name{font-size:1.35rem;gap:7px}.name img{height:32px}}
+@media(max-width:1000px){
+  footer{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+  .sign{grid-column:1/-1}
+  footer li a{padding:9px 0}
+}
+@media(max-width:520px){footer{grid-template-columns:minmax(0,1fr)}.legal span{flex-basis:100%}}
+@media(max-width:860px){#with ul{justify-content:flex-start;gap:8px 22px}}

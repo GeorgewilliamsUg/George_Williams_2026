@@ -1,6 +1,8 @@
 // George Studio, jojjy.dev
 // YOUR WHATSAPP NUMBER: country code first, digits only, no + or spaces.
 const WHATSAPP='256702140099';
+// YOUR EMAIL ADDRESS
+const EMAIL='sgeorge.ug@gmail.com';
 
 // THE PHOTOS. To swap one, replace the file in the img folder and keep its name.
 // The number is its size beside the others, used only for visitors who have motion turned off.
@@ -27,7 +29,7 @@ const B=[
 {w:'writers',still:1,p:'#2A3136',a:'a writer',m:"I'm a writer",i:PHOTOS["writers"].map(use),t:"Give your words a home that isn't somebody else's feed.",l:['George Williams','https://jojjy.org/'],c:["Keep everything you've written in one place.",'Help new readers know where to start.','Make your words easy to read on any phone.']},
 {w:'whatever you run',p:'#6B5023',a:'your business',i:PHOTOS["other"].map(use),other:1,t:"Tell me what it is and we'll work it out together."}
 ];
-const NONE={p:'#12181B',a:'your business',i:['other-1.webp'],c:['Help people find you when they search for what you do.',"Show what you offer and when you're open.",'Let people reach you in one tap, even after closing.']};
+const NONE={p:'#12181B',a:'your business',i:['website.webp'],c:['Help people find you when they search for what you do.',"Show what you offer and when you're open.",'Let people reach you in one tap, even after closing.']};
 const $=s=>document.querySelector(s);
 const stage=$('#stage'),words=$('#words'),band=$('#band'),say=$('#say'),pre=[...document.querySelectorAll('#stage .lead span')];
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -43,7 +45,7 @@ function layout(){
  const W=stage.clientWidth,H=stage.clientHeight,small=innerWidth<=860;
  const P=pre.map(e=>({e,w:e.offsetWidth})),A=B.map(b=>({e:b.el,b,w:b.btn.offsetWidth}));
  if(sel<0){
-  const all=[...P,...A],lh=.96,room=H-46;let lo=20,hi=parseFloat(getComputedStyle($('#brand h1')).fontSize)*(small?.78:.74);
+  const all=[...P,...A],lh=.96,room=H-46;let lo=20,hi=small?120:170;
   while(hi-lo>.5){const f=(lo+hi)/2,R=flow(all,f,W,.2);(R.length*lh*f<=room&&Math.max(...all.map(o=>o.w))*f/100<=W)?lo=f:hi=f}
   const R=flow(all,lo,W,.2),step=Math.min(room/R.length,lo*1.12);
   R.forEach((r,n)=>{const g=r.it.length-1,ex=g&&n<R.length-1?Math.min((W-r.x)/g,q0(r)?0:lo*.14):0;r.it.forEach((q,k)=>put(q.o.e,q.x+ex*k,n*step,lo))});
@@ -114,16 +116,17 @@ let shown=null;
 function carry(b){const c=b&&!b.other?b:NONE,typed=b&&b.other&&b.txt.textContent!==b.w?b.txt.textContent:'';
  document.body.style.setProperty('--P',b?b.p:NONE.p);$('#could h2').textContent='What a website could do for '+c.a;
  $('#could ul').replaceChildren(...c.c.map(t=>Object.assign(document.createElement('li'),{textContent:t})));
- $('#msg').textContent='Hi George, '+(typed?`I'd like to talk about a website for my business: ${typed}.`:c.m?c.m+" and I'd like to talk about a website.":"I'd like to talk about a website for my business.");
- if(WHATSAPP)$('#go').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent($('#msg').textContent)}`;
- const id=(b||NONE).i[0];if(id!==shown){shown=id;$('#drop').innerHTML='';if(seen)drop()}}
+ const msg='Hi George, '+(typed?`I'd like to talk about a website for my business: ${typed}.`:c.m?c.m+" and I'd like to talk about a website.":"I'd like to talk about a website for my business."),t=encodeURIComponent(msg);
+ document.querySelectorAll('[data-wa]').forEach(a=>a.href=`https://wa.me/${WHATSAPP}?text=${t}`);
+ document.querySelectorAll('[data-mail]').forEach(a=>a.href=`mailto:${EMAIL}?subject=${encodeURIComponent('A website for my business')}&body=${t}`);
+ const id=c.i[0];if(id!==shown){shown=id;$('#drop').innerHTML='';if(seen)drop()}}
 async function drop(){const d=$('#drop'),id=shown;if(d.firstChild)return;const o=await get(id);if(!o||id!==shown||d.firstChild)return;const m=new Image();m.alt='';m.src=o.src;d.append(m);if(calm()||B.some(b=>b.still&&b.i[0]===id))return;m.style.visibility='hidden';
  const go=()=>{m.style.visibility='';m.animate([{transform:`translateY(${-innerHeight}px) rotate(-360deg)`,easing:'cubic-bezier(.55,0,.95,.6)'},{transform:'none'}],{duration:820}).onfinish=()=>{const k=[{transform:'none'},{transform:'translateY(14px)',offset:.25,easing:'ease-out'},{transform:'translateY(-4px)',offset:.6},{transform:'none'}];m.animate(k,{duration:380});$('#big').animate(k,{duration:380})}};
  m.complete?go():m.onload=go}
 function sizeBig(){const g=$('#big');g.style.fontSize='100px';g.style.fontSize=Math.floor(100*$('#end').clientWidth/g.offsetWidth*100)/100+'px'}
 new IntersectionObserver(e=>{seen=e[0].isIntersecting;rain.style.opacity=seen?0:1;if(seen)drop()},{threshold:.4}).observe($('#end'));
-$('.chat').onclick=()=>$('#talk').scrollIntoView({behavior:calm()?'auto':'smooth'});
-$('#go').onclick=e=>{$('#go').classList.add('read');if(!WHATSAPP){e.preventDefault();$('#talk small').textContent='The WhatsApp number has not been added yet. Set it at the top of js/main.js.'}};
 function all(){const v=say.style.visibility;place(layout());say.style.visibility=v;sizeBig()}
+// The company names roll in a loop: a second copy follows the first so there is never a gap.
+{const n=$('#names'),c=n.firstElementChild.cloneNode(true);c.setAttribute('aria-hidden','true');n.append(c);n.classList.add('roll')}
 speak(null);carry(null);all();
 addEventListener('load',async()=>{if(sel<0)greet(900);for(const b of B)for(const i of b.i)await get(i)});document.fonts.ready.then(all);document.fonts.load('100px "League Gothic"').then(all);addEventListener('resize',all);
